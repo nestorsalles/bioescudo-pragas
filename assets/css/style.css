@@ -1,0 +1,241 @@
+/* BioEscudo Pragas — estilos complementares ao Tailwind (CDN) */
+
+:root {
+  --color-primary: #0A5C36;
+  --color-primary-dark: #073F25;
+  --color-secondary: #10B981;
+  --color-ink: #0B2540;
+  --color-bg: #F9FAFB;
+  --color-text: #111827;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--color-text);
+  background-color: #FFFFFF;
+}
+
+h1, h2, h3, h4,
+.font-display {
+  font-family: 'Poppins', 'Inter', system-ui, sans-serif;
+}
+
+/* Evita "pulo" de layout ao ativar o menu mobile */
+body.menu-open {
+  overflow: hidden;
+}
+
+/* Header: sombra suave ao rolar a página */
+#site-header {
+  transition: box-shadow .3s ease, background-color .3s ease, padding .3s ease;
+}
+#site-header.is-scrolled {
+  box-shadow: 0 10px 30px -12px rgba(11, 37, 64, 0.18);
+}
+
+/* Botões */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  font-weight: 600;
+  border-radius: 999px;
+  padding: .9rem 1.75rem;
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease, color .2s ease;
+  white-space: nowrap;
+}
+.btn:active {
+  transform: scale(0.97);
+}
+.btn-primary {
+  background-color: var(--color-secondary);
+  color: #ffffff;
+  box-shadow: 0 14px 28px -10px rgba(16, 185, 129, 0.55);
+}
+.btn-primary:hover {
+  background-color: #0ea371;
+  box-shadow: 0 18px 34px -10px rgba(16, 185, 129, 0.65);
+  transform: translateY(-2px);
+}
+.btn-secondary {
+  background-color: #ffffff;
+  color: var(--color-ink);
+  border: 1px solid rgba(11, 37, 64, 0.12);
+}
+.btn-secondary:hover {
+  background-color: #F3F4F6;
+  transform: translateY(-2px);
+}
+.btn-outline-light {
+  background-color: transparent;
+  color: #ffffff;
+  border: 1.5px solid rgba(255,255,255,0.55);
+}
+.btn-outline-light:hover {
+  background-color: rgba(255,255,255,0.12);
+  border-color: #ffffff;
+}
+
+/* Cartões no estilo do template de referência: bordas bem arredondadas + sombra suave */
+.card-soft {
+  background: #ffffff;
+  border-radius: 1.75rem;
+  box-shadow: 0 24px 60px -30px rgba(11, 37, 64, 0.25);
+  border: 1px solid rgba(11, 37, 64, 0.05);
+}
+.card-hover {
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.card-hover:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 30px 70px -25px rgba(11, 37, 64, 0.3);
+}
+
+/* Eyebrow acima dos títulos de seção */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  background-color: rgba(10, 92, 54, 0.08);
+  padding: .4rem 1rem;
+  border-radius: 999px;
+}
+
+/* Faixa de credibilidade sobreposta ao hero */
+.credibility-strip {
+  margin-top: -4.5rem;
+  position: relative;
+  z-index: 20;
+}
+@media (max-width: 767px) {
+  .credibility-strip {
+    margin-top: -2.5rem;
+  }
+}
+
+/* Numeração "Como funciona" */
+.step-number {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+/* Botão flutuante do WhatsApp */
+.whatsapp-float {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 50;
+}
+.whatsapp-float .ping-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background-color: #25D366;
+  opacity: .6;
+  animation: whatsapp-pulse 2.2s cubic-bezier(0,0,.2,1) infinite;
+}
+@keyframes whatsapp-pulse {
+  0% { transform: scale(1); opacity: .55; }
+  70% { transform: scale(1.75); opacity: 0; }
+  100% { transform: scale(1.75); opacity: 0; }
+}
+
+/* Blobs decorativos suaves de fundo */
+.bg-blob {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(70px);
+  pointer-events: none;
+}
+
+/* Acessibilidade: foco visível */
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--color-secondary);
+  outline-offset: 3px;
+}
+
+/* Scrollbar (WebKit) discreta */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #F3F4F6;
+}
+::-webkit-scrollbar-thumb {
+  background: #C9D2CE;
+  border-radius: 999px;
+}
+
+[x-cloak] {
+  display: none !important;
+}
+
+/* Ícones recortados (mask) a partir de PNGs monocromáticos, coloridos com a cor da marca */
+.icon-mask {
+  display: inline-block;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+  -webkit-mask-position: center;
+  mask-position: center;
+}
+.icon-mask-whatsapp {
+  -webkit-mask-image: url(/assets/img/icon-whatsapp-outline.png);
+  mask-image: url(/assets/img/icon-whatsapp-outline.png);
+}
+.icon-mask-instagram {
+  -webkit-mask-image: url(/assets/img/icon-instagram-outline.png);
+  mask-image: url(/assets/img/icon-instagram-outline.png);
+}
+
+/* Links de navegação (header) com destaque bem nítido no hover */
+.nav-link {
+  padding: .5rem 1rem;
+  border-radius: 999px;
+  transition: background-color .2s ease, color .2s ease;
+}
+.nav-link:hover {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+/* Links de texto (cards de serviço, footer) com hover nítido */
+.link-underline {
+  transition: color .2s ease;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+}
+.link-underline:hover {
+  color: var(--color-secondary);
+  text-decoration-color: currentColor;
+}
+
+/* Mapa responsivo (Google Maps embed) */
+.map-embed {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 22rem;
+}
+.map-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
